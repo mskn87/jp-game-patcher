@@ -1,0 +1,65 @@
+name: Build & Release
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run unit & regression tests
+        run: cargo test --verbose
+
+      - name: Build lightweight binary & launcher
+        run: cargo build --release --target x86_64-pc-windows-msvc --bin jp-game-patcher --bin jp-game-patcher-launcher
+
+      - name: Build self-contained core binary
+        run: cargo build --release --target x86_64-pc-windows-msvc --features self-contained --bin jp-game-patcher --target-dir target-sc
+
+      - name: Package release archives & SHA256SUMS
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev" }
+          .\scripts\package-release.ps1 -Version $ver
+          Write-Output "SC_ZIP=dist\jp-game-patcher-$ver-windows-x64.zip" >> $env:GITHUB_ENV
+          Write-Output "LITE_ZIP=dist\jp-game-patcher-$ver-windows-x64-lite.zip" >> $env:GITHUB_ENV
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: jp-game-patcher-windows-x64
+          path: |
+            ${{ env.SC_ZIP }}
+            ${{ env.LITE_ZIP }}
+            dist\SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "${{ env.SC_ZIP }}" `
+            "${{ env.LITE_ZIP }}" `
+            "dist\SHA256SUMS.txt" `
+            --title "JP Game Patcher ${{ github.ref_name }}" `
+            --generate-notes

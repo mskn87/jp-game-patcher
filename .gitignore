@@ -1,0 +1,15 @@
+/target
+/target-sc
+/dist
+*.bak
+*.jp_tmp
+*.jp_old
+*.jp_absent
+*.jp_swap_old
+*.zip
+*.rar
+*.7z
+Unity_Assets_Files/
+SR_JPFontKIT*/
+ShadowrunReturns*/
+_test_*

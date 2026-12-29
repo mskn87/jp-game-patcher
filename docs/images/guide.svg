@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="48" viewBox="0 0 136 48" role="img" aria-label="導入ガイド">
+  <title>導入ガイド</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#6955ae" d="M6 0H130v3h3v3h3V42h-3v3h-3v3H6v-3h-3v-3h-3V6h3v-3h3z"/>
+    <path fill="#242045" d="M8 2H128v3h3v3h3V36h-3v3h-3v3H8v-3h-3v-3h-3V8h3v-3h3z"/>
+    <path fill="#9485e5" d="M8 2h120v2H8z"/>
+    <g fill="#cfbcff" transform="translate(16 12)"><path fill-rule="evenodd" d="M0 2h8v1h4V2h8v16h-7v1h-2v1H9v-1H7v-1H0zm3 3v10h4v1h2V6H7V5zm14 0h-4v1h-2v10h2v-1h4z"/></g>
+  </g>
+  <text x="46" y="28" font-family="'Yu Gothic UI','Hiragino Sans','Noto Sans CJK JP',sans-serif" font-weight="bold" font-size="15" fill="#ffffff">導入ガイド</text>
+</svg>
